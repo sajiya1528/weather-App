@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Premium Weather Experience</title>
+    <meta name="description" content="Check real-time weather information of any city around the world with SkyCast. Premium design, accurate data.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="loading">
+    <div class="background-overlay"></div>
+    
+    <main class="app-container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>SkyCast</h1>
+            </div>
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Search city..." autocomplete="off">
+                <button id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+            </div>
+        </header>
+
+        <section class="main-weather">
+            <div class="weather-info glass">
+                <div class="location-box">
+                    <h2 id="cityName">London, UK</h2>
+                    <p id="currentDate">Sunday, 3 May</p>
+                </div>
+                <div class="temp-box">
+                    <div class="icon-container">
+                        <i id="weatherIcon" class="fas fa-sun"></i>
+                    </div>
+                    <div class="temp-wrap">
+                        <span id="temperature">24</span><span class="unit">°C</span>
+                    </div>
+                    <p id="weatherDesc">Clear Sky</p>
+                </div>
+            </div>
+
+            <div class="weather-details glass">
+                <div class="detail-card">
+                    <i class="fas fa-droplet"></i>
+                    <div class="detail-info">
+                        <span>Humidity</span>
+                        <p id="humidity">45%</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-wind"></i>
+                    <div class="detail-info">
+                        <span>Wind Speed</span>
+                        <p id="windSpeed">12 km/h</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-eye"></i>
+                    <div class="detail-info">
+                        <span>Visibility</span>
+                        <p id="visibility">10 km</p>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-sun"></i>
+                    <div class="detail-info">
+                        <span>UV Index</span>
+                        <p id="uvIndex">Moderate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-section glass">
+            <h3>7-Day Forecast</h3>
+            <div id="forecastContainer" class="forecast-grid">
+                <!-- Forecast items will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
