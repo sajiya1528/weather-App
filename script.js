@@ -13,6 +13,7 @@ const windSpeedEl = document.getElementById('windSpeed');
 const visibilityEl = document.getElementById('visibility');
 const uvIndexEl = document.getElementById('uvIndex');
 const forecastContainer = document.getElementById('forecastContainer');
+const themeToggle = document.getElementById('themeToggle');
 const body = document.body;
 
 // Weather codes from WMO
@@ -127,8 +128,30 @@ function renderForecast(daily) {
     }
 }
 
+// Theme Toggle Logic
+function toggleTheme() {
+    body.classList.toggle('light-mode');
+    const isLight = body.classList.contains('light-mode');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    
+    // Update Icon
+    const icon = themeToggle.querySelector('i');
+    if (isLight) {
+        icon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        icon.classList.replace('fa-sun', 'fa-moon');
+    }
+}
+
 // Initial Load
 window.addEventListener('DOMContentLoaded', () => {
+    // Check for saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+        body.classList.add('light-mode');
+        themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    }
+
     // Default to London
     searchCity('London');
     
@@ -146,3 +169,4 @@ searchBtn.addEventListener('click', () => searchCity(cityInput.value));
 cityInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') searchCity(cityInput.value);
 });
+themeToggle.addEventListener('click', toggleTheme);
